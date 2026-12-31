@@ -1,0 +1,85 @@
+[
+  {
+    "id": "group-v1",
+    "kind": "hypothesis",
+    "created_at": "2026-01-01T00:00:00Z",
+    "previous": null,
+    "text": "Small aggregate error implies small error for every group.",
+    "change": "First formulation.",
+    "project": "demo",
+    "author": "fixture-curator",
+    "scope": "Fictional binary predictions on two groups only.",
+    "tags": [
+      "calibration",
+      "rare-groups"
+    ],
+    "refs": [],
+    "alternative": "A small group can concentrate the errors.",
+    "prediction": "All groups have error below 10% when total error is under 1%.",
+    "falsifier": "One group exceeds 10% at total error below 1%."
+  },
+  {
+    "id": "group-review",
+    "kind": "outcome",
+    "created_at": "2026-01-01T00:01:00Z",
+    "previous": "group-v1",
+    "text": "Set aside the unconditional version.",
+    "change": "Identify an omitted assumption.",
+    "project": "demo",
+    "author": "fixture-curator",
+    "scope": "Fictional binary predictions on two groups only.",
+    "tags": [
+      "calibration",
+      "rare-groups"
+    ],
+    "refs": [],
+    "status": "PARKED",
+    "reason": "No minimum prevalence was specified. This example records a concern only.",
+    "survives": "A bound under a known prevalence floor may still be useful.",
+    "reopen": "Specify a floor and a nontrivial target."
+  },
+  {
+    "id": "group-v2",
+    "kind": "hypothesis",
+    "created_at": "2026-01-01T00:02:00Z",
+    "previous": "group-review",
+    "text": "A prevalence floor limits maximum group error.",
+    "change": "Add a 20% floor and specify a stronger bound.",
+    "project": "demo",
+    "author": "fixture-curator",
+    "scope": "Fictional binary predictions on two groups only.",
+    "tags": [
+      "calibration",
+      "rare-groups"
+    ],
+    "refs": [],
+    "alternative": "A group at the floor can take nearly all the error.",
+    "prediction": "Total error under 1% implies group error below 4% at this floor.",
+    "falsifier": "A qualifying group with error at least 4%."
+  },
+  {
+    "id": "group-check",
+    "kind": "plan",
+    "created_at": "2026-01-01T00:03:00Z",
+    "previous": "group-v2",
+    "text": "Check the smallest two-group counterexample before proposing training.",
+    "change": "A finite table can distinguish these explanations.",
+    "project": "demo",
+    "author": "fixture-curator",
+    "scope": "Fictional binary predictions on two groups only.",
+    "tags": [
+      "calibration",
+      "rare-groups"
+    ],
+    "refs": [],
+    "baseline": "Distribute errors uniformly.",
+    "contrast": "Concentrate errors in the rarer group at the same overall rate.",
+    "measure": "Maximum within-group error.",
+    "falsifier": "One table satisfying the floor violates the proposed bound.",
+    "exploration_split": "fictional-count-tables-a",
+    "reserved_split": "unseen-count-tables-b",
+    "minutes": 15,
+    "stop": "Stop after one valid witness or 15 minutes. No training.",
+    "next_if_null": "Report the search limits and attempt a proof. A missed witness proves nothing."
+  }
+]

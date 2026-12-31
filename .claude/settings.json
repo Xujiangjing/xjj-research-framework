@@ -1,0 +1,47 @@
+{
+  "permissions": {
+    "ask": ["Bash(git push *)", "Bash(git push)", "Bash(gh pr create *)", "Bash(gh release *)", "Bash(dangerouslyDisableSandbox:true)"],
+    "deny": ["Read(./.env)", "Read(./.env.*)", "Read(~/.ssh/**)"]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "autoAllowBashIfSandboxed": false,
+    "allowUnsandboxedCommands": false,
+    "excludedCommands": [
+      ".venv/bin/python scripts/academic_search.py *",
+      ".venv/bin/python scripts/document_gateway.py *"
+    ],
+    "filesystem": {
+      "denyWrite": ["./scripts", "./.claude", "./.venv", "./workflows/allowed_signers"]
+    },
+    "network": {
+      "allowedDomains": []
+    },
+    "credentials": {
+      "envVars": [
+        { "name": "S2_API_KEY", "mode": "deny" },
+        { "name": "OPENREVIEW_USERNAME", "mode": "deny" },
+        { "name": "OPENREVIEW_PASSWORD", "mode": "deny" },
+        { "name": "OPENREVIEW_TOKEN", "mode": "deny" }
+      ]
+    }
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "sh \"${CLAUDE_PROJECT_DIR}/.claude/hooks/activate_venv.sh\"", "timeout": 10 }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Monitor|Write|Edit|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.py\"", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

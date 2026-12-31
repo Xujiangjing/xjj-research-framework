@@ -1,0 +1,55 @@
+# Secrets and local authentication
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+id_rsa*
+id_ed25519*
+xjj_research_pi*
+credentials*.json
+secrets/
+.netrc
+.aws/
+.config/gcloud/
+.huggingface/
+.claude/settings.local.json
+.claude/agent-memory-local/
+CLAUDE.local.md
+
+# Model weights and caches
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.ckpt
+*.onnx
+checkpoints/
+wandb/
+mlruns/
+.cache/
+hf_cache/
+
+# Large experimental data (record hashes in run manifests instead)
+datasets/
+data/raw/
+*.parquet
+*.arrow
+*.h5
+*.hdf5
+*.npy
+*.npz
+
+# Environments and temporary files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.log
+!results/**/*.log
+*.tmp
+tmp/
+.DS_Store

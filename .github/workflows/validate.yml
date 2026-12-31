@@ -1,0 +1,35 @@
+name: Validate research records
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Repository variable set by the PI; pins the approval key outside the repository files.
+      RESEARCH_PI_KEY_FINGERPRINT: ${{ vars.PI_KEY_FINGERPRINT }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install, check examples and run offline tests
+        run: sh setup.sh
+      - name: Records are append-only
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            .venv/bin/python scripts/lab.py check-append-only --base "$BASE"
+          else
+            echo "::warning::No base commit to compare; append-only check skipped."
+          fi

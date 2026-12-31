@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "approval",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project",
+    "phase",
+    "type",
+    "gate_digest",
+    "audits",
+    "max_paid",
+    "max_gpu_hours",
+    "currency",
+    "scope",
+    "created_at"
+  ],
+  "properties": {
+    "project": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+    },
+    "phase": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "enum": [
+        "FINAL_RESEARCH_QUESTION",
+        "GPU_EXPERIMENT",
+        "PAID_API",
+        "PUBLISH_RESEARCH",
+        "SUBMIT_PAPER"
+      ]
+    },
+    "gate_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "audits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "max_paid": {
+      "type": "number",
+      "minimum": 0
+    },
+    "max_gpu_hours": {
+      "type": "number",
+      "minimum": 0
+    },
+    "currency": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    }
+  }
+}

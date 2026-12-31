@@ -1,0 +1,2 @@
+# Hashes bind exact bytes, so never convert line endings.
+* -text

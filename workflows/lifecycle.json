@@ -1,0 +1,360 @@
+{
+  "version": 1,
+  "decisions": {
+    "GO": "Advance exactly one phase; every gate condition must hold",
+    "PIVOT": "Return to an earlier permitted phase; reopened gates need new audits and approvals",
+    "NO-GO": "Close the project; terminal",
+    "BLOCK": "Stay in the current phase and record what is missing"
+  },
+  "legacy_decision_mapping": {
+    "GO": "GO",
+    "PIVOT": "PIVOT",
+    "STOP": "NO-GO",
+    "HOLD": "BLOCK"
+  },
+  "audit_roles": {
+    "integrity": "research-integrity-auditor",
+    "statistics": "statistics-reviewer",
+    "reproducibility": "reproducibility-auditor"
+  },
+  "claim_verifier_roles": [
+    "citation-tracer",
+    "literature-reviewer",
+    "adversarial-reviewer",
+    "statistics-reviewer",
+    "reproducibility-auditor",
+    "principal-investigator"
+  ],
+  "approval_types": [
+    "FINAL_RESEARCH_QUESTION",
+    "GPU_EXPERIMENT",
+    "PAID_API",
+    "PUBLISH_RESEARCH",
+    "SUBMIT_PAPER"
+  ],
+  "gpu_hours_without_approval": 0.5,
+  "phases": [
+    {
+      "id": "literature-discovery",
+      "producer_roles": [
+        "literature-reviewer"
+      ],
+      "required_artifacts": [
+        "literature/{p}/search-log.md",
+        "literature/{p}/literature-matrix.md"
+      ],
+      "subject_globs": [
+        "literature/{p}/search-log.md",
+        "literature/{p}/literature-matrix.md"
+      ],
+      "required_audits": [
+        "integrity"
+      ],
+      "human_approvals": [],
+      "resources_file": null,
+      "run_manifest": null,
+      "entry_criteria": [
+        "Project registered with research/{p}/project.json"
+      ],
+      "exit_criteria": [
+        "Queries, sources, dates and access limits logged",
+        "Closest work compared on question, data, method and residual gap"
+      ],
+      "pivot_targets": []
+    },
+    {
+      "id": "citation-tracing",
+      "producer_roles": [
+        "citation-tracer"
+      ],
+      "required_artifacts": [
+        "literature/{p}/citation-trace.md"
+      ],
+      "subject_globs": [
+        "literature/{p}/citation-trace.md"
+      ],
+      "required_audits": [
+        "integrity"
+      ],
+      "human_approvals": [],
+      "resources_file": null,
+      "run_manifest": null,
+      "entry_criteria": [
+        "Literature matrix accepted"
+      ],
+      "exit_criteria": [
+        "Backward and forward citations of decisive papers traced, or inaccessibility recorded",
+        "Identifiers, titles, venues and claim locations checked on primary records"
+      ],
+      "pivot_targets": [
+        "literature-discovery"
+      ]
+    },
+    {
+      "id": "novelty-assessment",
+      "producer_roles": [
+        "literature-reviewer"
+      ],
+      "required_artifacts": [
+        "reviews/{p}/novelty-assessment.md"
+      ],
+      "subject_globs": [
+        "reviews/{p}/novelty-assessment.md"
+      ],
+      "required_audits": [
+        "integrity"
+      ],
+      "human_approvals": [],
+      "resources_file": null,
+      "run_manifest": null,
+      "entry_criteria": [
+        "Citation trace accepted"
+      ],
+      "exit_criteria": [
+        "Each indispensable contribution compared with closest prior work",
+        "Contribution-removal and ideal-result tests answered",
+        "Absence of search hits not presented as proof of novelty"
+      ],
+      "pivot_targets": [
+        "literature-discovery",
+        "citation-tracing"
+      ]
+    },
+    {
+      "id": "hypothesis-generation",
+      "producer_roles": [
+        "hypothesis-generator"
+      ],
+      "required_artifacts": [
+        "hypotheses/{p}/hypotheses.md"
+      ],
+      "subject_globs": [
+        "hypotheses/{p}/hypotheses.md"
+      ],
+      "required_audits": [
+        "integrity"
+      ],
+      "human_approvals": [],
+      "resources_file": null,
+      "run_manifest": null,
+      "entry_criteria": [
+        "Novelty assessment accepted"
+      ],
+      "exit_criteria": [
+        "Primary, competing and null hypotheses stated",
+        "Each hypothesis has a falsifier"
+      ],
+      "pivot_targets": [
+        "literature-discovery",
+        "citation-tracing",
+        "novelty-assessment"
+      ]
+    },
+    {
+      "id": "adversarial-review",
+      "producer_roles": [
+        "adversarial-reviewer"
+      ],
+      "required_artifacts": [
+        "reviews/{p}/adversarial-review.md",
+        "hypotheses/{p}/research-question.md"
+      ],
+      "subject_globs": [
+        "reviews/{p}/adversarial-review.md",
+        "hypotheses/{p}/research-question.md"
+      ],
+      "required_audits": [
+        "integrity"
+      ],
+      "human_approvals": [
+        "FINAL_RESEARCH_QUESTION"
+      ],
+      "resources_file": null,
+      "run_manifest": null,
+      "entry_criteria": [
+        "Hypotheses accepted"
+      ],
+      "exit_criteria": [
+        "Strongest objections and unresolved flaws recorded",
+        "One final research question proposed",
+        "PI signed FINAL_RESEARCH_QUESTION"
+      ],
+      "pivot_targets": [
+        "literature-discovery",
+        "citation-tracing",
+        "novelty-assessment",
+        "hypothesis-generation"
+      ]
+    },
+    {
+      "id": "experimental-design",
+      "producer_roles": [
+        "experimental-designer"
+      ],
+      "required_artifacts": [
+        "experiments/{p}/protocol.md",
+        "experiments/{p}/pilot-resources.json"
+      ],
+      "subject_globs": [
+        "experiments/{p}/protocol.md",
+        "experiments/{p}/pilot-resources.json"
+      ],
+      "required_audits": [
+        "integrity",
+        "statistics"
+      ],
+      "human_approvals": [],
+      "resources_file": "experiments/{p}/pilot-resources.json",
+      "run_manifest": null,
+      "entry_criteria": [
+        "Research question approved by the PI"
+      ],
+      "exit_criteria": [
+        "Baselines, controls, splits, primary metric and analysis frozen",
+        "GO, stop and inconclusive criteria justified before results exist",
+        "Resource declaration complete"
+      ],
+      "pivot_targets": [
+        "novelty-assessment",
+        "hypothesis-generation"
+      ]
+    },
+    {
+      "id": "pilot-experiment",
+      "producer_roles": [
+        "experiment-engineer"
+      ],
+      "required_artifacts": [
+        "results/{p}/pilot/report.md",
+        "results/{p}/pilot/run-manifest.json",
+        "experiments/{p}/full-protocol.md",
+        "experiments/{p}/full-resources.json"
+      ],
+      "subject_globs": [
+        "results/{p}/pilot/**",
+        "experiments/{p}/full-protocol.md",
+        "experiments/{p}/full-resources.json"
+      ],
+      "required_audits": [
+        "integrity",
+        "statistics"
+      ],
+      "human_approvals": [],
+      "resources_file": "experiments/{p}/full-resources.json",
+      "run_manifest": "results/{p}/pilot/run-manifest.json",
+      "entry_criteria": [
+        "Protocol accepted",
+        "GPU and paid API approvals signed when declared"
+      ],
+      "exit_criteria": [
+        "Run executed and logged, including failures",
+        "Outcome judged against frozen criteria",
+        "Pilot data excluded from the final test set"
+      ],
+      "pivot_targets": [
+        "novelty-assessment",
+        "hypothesis-generation",
+        "experimental-design"
+      ]
+    },
+    {
+      "id": "full-experiment",
+      "producer_roles": [
+        "experiment-engineer"
+      ],
+      "required_artifacts": [
+        "results/{p}/full/report.md",
+        "results/{p}/full/run-manifest.json"
+      ],
+      "subject_globs": [
+        "results/{p}/full/**"
+      ],
+      "required_audits": [
+        "integrity",
+        "statistics"
+      ],
+      "human_approvals": [],
+      "resources_file": null,
+      "run_manifest": "results/{p}/full/run-manifest.json",
+      "entry_criteria": [
+        "Pilot met frozen GO criteria",
+        "GPU and paid API approvals signed when declared"
+      ],
+      "exit_criteria": [
+        "All planned runs reported, including null and failed runs",
+        "Deviations labelled exploratory"
+      ],
+      "pivot_targets": [
+        "hypothesis-generation",
+        "experimental-design"
+      ]
+    },
+    {
+      "id": "reproducibility",
+      "producer_roles": [
+        "experiment-engineer"
+      ],
+      "required_artifacts": [
+        "results/{p}/reproducibility/report.md",
+        "results/{p}/reproducibility/run-manifest.json"
+      ],
+      "subject_globs": [
+        "results/{p}/reproducibility/**"
+      ],
+      "required_audits": [
+        "integrity",
+        "reproducibility"
+      ],
+      "human_approvals": [],
+      "resources_file": null,
+      "run_manifest": "results/{p}/reproducibility/run-manifest.json",
+      "entry_criteria": [
+        "Full experiment accepted"
+      ],
+      "exit_criteria": [
+        "Clean-environment rerun compared with reported values",
+        "Tolerance and discrepancies stated"
+      ],
+      "pivot_targets": [
+        "experimental-design",
+        "full-experiment"
+      ]
+    },
+    {
+      "id": "paper-writing",
+      "producer_roles": [
+        "literature-reviewer",
+        "experiment-engineer"
+      ],
+      "required_artifacts": [
+        "research/{p}/paper/manuscript.md",
+        "research/{p}/paper/claim-map.md"
+      ],
+      "subject_globs": [
+        "research/{p}/paper/**"
+      ],
+      "required_audits": [
+        "integrity",
+        "reproducibility"
+      ],
+      "human_approvals": [
+        "PUBLISH_RESEARCH"
+      ],
+      "resources_file": null,
+      "run_manifest": null,
+      "entry_criteria": [
+        "Reproducibility accepted"
+      ],
+      "exit_criteria": [
+        "Every manuscript claim maps to a claim record",
+        "Limitations and negative results included",
+        "PI signed PUBLISH_RESEARCH"
+      ],
+      "pivot_targets": [
+        "hypothesis-generation",
+        "experimental-design",
+        "full-experiment"
+      ]
+    }
+  ]
+}

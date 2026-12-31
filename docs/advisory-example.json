@@ -1,0 +1,75 @@
+{
+  "brief": {
+    "project": "fictional-demo",
+    "candidate": "frequency",
+    "revision": "r01",
+    "scope": "Paper reasoning only. One exchange. No experiments.",
+    "question": "Does a small average error alone ensure a small maximum error?",
+    "materials": "Fictional source A, edition 1, section 2. For a fixed finite set of positive-mass cases, zero average nonnegative error implies zero error in every case.",
+    "contributions": {
+      "K1": "A bound on maximum error from mean error without a minimum case probability."
+    }
+  },
+  "director": "fixture-director",
+  "designers": ["fixture-designer"],
+  "panel": {
+    "advocate": {
+      "role": "research-advocate",
+      "author": "fixture-advocate",
+      "run": "session-advocate",
+      "brief_sha256": "859edf532ec223b1bbf40b63b63c45337e3276348a4919c1844393438856a6ff",
+      "conflict": false,
+      "memo": "HYPOTHESIS. The zero-error result leaves a question about small nonzero errors. Try a rare case.",
+      "saw_peer_draft": false
+    },
+    "critic": {
+      "role": "adversarial-reviewer",
+      "author": "fixture-critic",
+      "run": "session-critic",
+      "brief_sha256": "859edf532ec223b1bbf40b63b63c45337e3276348a4919c1844393438856a6ff",
+      "conflict": false,
+      "memo": "INFERENCE. A basic two-point example could settle the claim immediately. That would leave little novelty.",
+      "saw_peer_draft": false
+    },
+    "technical": {
+      "role": "theory-researcher",
+      "author": "fixture-technical",
+      "run": "session-technical",
+      "brief_sha256": "859edf532ec223b1bbf40b63b63c45337e3276348a4919c1844393438856a6ff",
+      "conflict": false,
+      "memo": "INFERENCE. Put error one on a case of mass p and zero elsewhere. The mean is p and the maximum is one.",
+      "saw_peer_draft": false
+    },
+    "chair": {
+      "role": "area-chair",
+      "author": "fixture-chair",
+      "run": "session-chair",
+      "brief_sha256": "859edf532ec223b1bbf40b63b63c45337e3276348a4919c1844393438856a6ff",
+      "conflict": false,
+      "memo": "INFERENCE. Set this version aside because the two-point example resolves it. Source A alone does not settle the nonzero case."
+    }
+  },
+  "exchange": "Advocate accepts the example. Critic accepts that the exact result alone is insufficient.",
+  "findings": [
+    {
+      "contribution": "K1",
+      "source": "Fictional source A, edition 1",
+      "location": "section 2",
+      "access": "sections",
+      "recorder": "fixture-librarian",
+      "author": "fixture-critic",
+      "verifier_role": "citation-tracer",
+      "verifier": "fixture-checker",
+      "relation": "partial",
+      "current": true,
+      "outcome": "supports",
+      "reason": "The stated premise requires zero error."
+    }
+  ],
+  "advice": "PARK",
+  "gaps": [],
+  "dissent": "The open direction concerns structural restrictions on error.",
+  "next_step": "Archive this version with no additional search budget.",
+  "stop": "The elementary example settles the question.",
+  "reopen": "A new restriction rules out rare-case examples and leads to a substantive prediction."
+}
